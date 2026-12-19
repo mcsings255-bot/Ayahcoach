@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AyahCoach</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <h1>AyahCoach</h1>
+        <p>Your Quran Learning Companion</p>
+    </header>
+
+    <!-- HOME PAGE -->
+    <main>
+
+        <section id="home" class="page active">
+
+            <div class="welcome-card">
+                <h2>Assalamu Alaikum 👋</h2>
+                <p>Welcome to AyahCoach</p>
+                <p>Read, listen and improve your Quran recitation.</p>
+            </div>
+
+            <h2 class="section-title">Your Learning Tools</h2>
+
+            <div class="feature-grid">
+
+                <div class="feature-card" onclick="showPage('quran')">
+                    <span>📖</span>
+                    <h3>Quran Reader</h3>
+                    <p>Read Quran with Arabic and translation.</p>
+                </div>
+
+                <div class="feature-card" onclick="showPage('listen')">
+                    <span>🎧</span>
+                    <h3>Listen & Repeat</h3>
+                    <p>Listen to Ayahs and repeat after the reciter.</p>
+                </div>
+
+                <div class="feature-card" onclick="showPage('coach')">
+                    <span>🎙️</span>
+                    <h3>Recitation Coach</h3>
+                    <p>Record your Quran recitation.</p>
+                </div>
+
+                <div class="feature-card" onclick="showPage('prayer')">
+                    <span>🕌</span>
+                    <h3>Prayer Times</h3>
+                    <p>Check prayer times and Adhan.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRAYER TIMES PAGE -->
+        <section id="prayer" class="page">
+
+            <h2>Prayer Times 🕌</h2>
+
+            <div class="prayer-next-card">
+                <p>Next Prayer</p>
+                <h2 id="nextPrayerName">Loading...</h2>
+                <h3 id="prayerCountdown">--:--:--</h3>
+                <p id="nextPrayerTime">--:--</p>
+            </div>
+
+            <p id="prayerStatus">Detecting your location...</p>
+
+            <button id="refreshLocation" class="main-button">
+                📍 Detect My Location
+            </button>
+
+            <div class="prayer-list">
+
+                <div class="prayer-row">
+                    <span>Fajr</span>
+                    <strong id="Fajr">--:--</strong>
+                </div>
+
+                <div class="prayer-row">
+                    <span>Dhuhr</span>
+                    <strong id="Dhuhr">--:--</strong>
+                </div>
+
+                <div class="prayer-row">
+                    <span>Asr</span>
+                    <strong id="Asr">--:--</strong>
+                </div>
+
+                <div class="prayer-row">
+                    <span>Maghrib</span>
+                    <strong id="Maghrib">--:--</strong>
+                </div>
+
+                <div class="prayer-row">
+                    <span>Isha</span>
+                    <strong id="Isha">--:--</strong>
+                </div>
+
+            </div>
+
+            <div class="adhan-card">
+                <h3>Automatic Adhan 🔊</h3>
+
+                <label>
+                    <input type="checkbox" id="adhanToggle">
+                    Enable Automatic Adhan
+                </label>
+
+                <button id="testAdhan" class="main-button">
+                    Test Adhan
+                </button>
+
+                <p id="adhanMessage"></p>
+
+                <audio id="adhanAudio" src="adhan.mp3" preload="auto"></audio>
+            </div>
+
+        </section>
+
+
+        <!-- QURAN READER PAGE -->
+        <section id="quran" class="page">
+
+            <h2>Quran Reader 📖</h2>
+
+            <div id="surahList"></div>
+
+            <div id="quranContent"></div>
+
+        </section>
+
+
+        <!-- LISTEN AND REPEAT PAGE -->
+        <section id="listen" class="page">
+
+            <h2>Listen & Repeat 🎧</h2>
+
+            <div class="listen-card">
+
+                <label for="listenSurah">Choose Surah</label>
+                <select id="listenSurah">
+                    <option value="">Loading Surahs...</option>
+                </select>
+
+                <label for="listenAyah">Choose Ayah</label>
+                <input
+                    type="number"
+                    id="listenAyah"
+                    min="1"
+                    value="1"
+                    placeholder="Ayah number"
+                >
+
+                <div class="selected-ayah">
+                    <p id="selectedAyahText">
+                        Select a Surah and Ayah
+                    </p>
+                </div>
+
+                <div class="audio-controls">
+
+                    <button id="previousAyah">⏮ Previous</button>
+
+                    <button id="listenButton">▶ Listen</button>
+
+                    <button id="pauseButton">⏸ Pause</button>
+
+                    <button id="nextAyah">Next ⏭</button>
+
+                </div>
+
+                <label>
+                    <input type="checkbox" id="repeatAyah">
+                    Repeat Ayah
+                </label>
+
+                <p id="listenMessage"></p>
+
+            </div>
+
+        </section>
+
+
+        <!-- TAJWEED PAGE (CARD REMOVED FROM HOME) -->
+        <section id="tajweed" class="page">
+
+            <h2>Tajweed Rules 📚</h2>
+
+            <div class="feature-card">
+                <h3>Izhar</h3>
+                <p>Pronounce the Noon Sakinah or Tanween clearly.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Idgham</h3>
+                <p>Merge the Noon Sakinah or Tanween into the following letter.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Iqlab</h3>
+                <p>Change the Noon sound into a Meem sound before Ba.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Ikhfa</h3>
+                <p>Pronounce the Noon sound with concealment.</p>
+            </div>
+
+        </section>
+
+
+        <!-- RECITATION COACH PAGE -->
+        <section id="coach" class="page">
+
+            <h2>Recitation Coach 🎙️</h2>
+
+            <div class="coach-card">
+
+                <p>Record your Quran recitation and listen to it.</p>
+
+                <button id="startRecording" class="main-button">
+                    🎙️ Start Recording
+                </button>
+
+                <button id="stopRecording" class="main-button">
+                    ⏹ Stop Recording
+                </button>
+
+                <p id="recordingStatus">Not recording</p>
+
+                <audio id="recordingPlayback" controls></audio>
+
+                <p id="coachMessage"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+
+        <button onclick="showPage('home')">
+            🏠
+            <span>Home</span>
+        </button>
+
+        <button onclick="showPage('quran')">
+            📖
+            <span>Quran</span>
+        </button>
+
+        <button onclick="showPage('listen')">
+            🎧
+            <span>Listen</span>
+        </button>
+
+        <button onclick="showPage('tajweed')">
+            📚
+            <span>Tajweed</span>
+        </button>
+
+        <button onclick="showPage('coach')">
+            🎙️
+            <span>Coach</span>
+        </button>
+
+        <button onclick="showPage('prayer')">
+            🕌
+            <span>Prayer</span>
+        </button>
+
+    </nav>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

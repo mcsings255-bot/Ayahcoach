@@ -1,0 +1,318 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Amiri:wght@400;700&display=swap');
+
+:root {
+  --bg: #07110e;
+  --card: #101f19;
+  --card2: #142820;
+  --green: #19c782;
+  --green-light: #55e6a5;
+  --text: #f3fff8;
+  --muted: #9bb4a6;
+  --border: rgba(85, 230, 165, .13);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background:
+    radial-gradient(ellipse at 50% -15%, #174a35 0%, transparent 55%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 100px;
+}
+
+.header {
+  padding: 30px 7%;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--green-light);
+  letter-spacing: -1px;
+}
+
+.header p {
+  color: var(--muted);
+  margin-top: 7px;
+  font-size: 13px;
+}
+
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+.page {
+  display: none;
+  animation: appear .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: clamp(27px, 5vw, 40px);
+  margin-bottom: 10px;
+}
+
+h2 {
+  font-size: 23px;
+  margin: 25px 0 18px;
+}
+
+h3 {
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.welcome-card {
+  padding: 35px 28px;
+  border-radius: 25px;
+  background: linear-gradient(130deg, #145c3d, #102b20 70%);
+  border: 1px solid rgba(85,230,165,.25);
+  box-shadow: 0 15px 50px rgba(0,0,0,.2);
+  margin-bottom: 30px;
+}
+
+.welcome-card h1 {
+  color: var(--green-light);
+}
+
+.feature-card,
+.prayer-next-card,
+.adhan-card,
+.coach-card {
+  background: linear-gradient(145deg, var(--card2), var(--card));
+  border: 1px solid var(--border);
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+  transition: .25s ease;
+}
+
+.feature-card {
+  cursor: pointer;
+}
+
+.feature-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+  box-shadow: 0 10px 30px rgba(25,199,130,.1);
+}
+
+.feature-card h3 {
+  color: var(--green-light);
+}
+
+button,
+select {
+  font-family: inherit;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px 17px;
+  background: #173729;
+  color: var(--text);
+  cursor: pointer;
+  transition: .2s;
+}
+
+button {
+  font-weight: 600;
+}
+
+button:hover {
+  background: var(--green);
+  color: #04130c;
+  transform: translateY(-2px);
+}
+
+button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+select {
+  width: 100%;
+  margin: 8px 0 18px;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--green);
+  margin-right: 8px;
+}
+
+.prayer-next-card {
+  text-align: center;
+  padding: 30px 15px;
+  background: linear-gradient(140deg, #145c3d, #10251c);
+}
+
+.prayer-next-card h2 {
+  color: var(--green-light);
+  margin: 12px 0;
+}
+
+#prayerCountdown {
+  font-size: clamp(32px, 8vw, 48px);
+  color: white;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.prayer-times-list {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 10px 20px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+}
+
+.prayer-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 17px 5px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prayer-row:last-child {
+  border: none;
+}
+
+.prayer-row span:last-child {
+  color: var(--green-light);
+  font-weight: 700;
+}
+
+#surahList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+#surahList button {
+  text-align: left;
+  padding: 18px;
+  background: var(--card);
+}
+
+#quranContent {
+  margin-top: 20px;
+}
+
+.selected-ayah,
+#quranContent {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  line-height: 2;
+}
+
+.selected-ayah {
+  font-family: 'Amiri', serif;
+  font-size: 27px;
+  text-align: center;
+  color: var(--green-light);
+  margin: 20px 0;
+}
+
+.audio-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.listen-controls {
+  margin-top: 20px;
+}
+
+.coach-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+audio {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
+  background: rgba(7,17,14,.94);
+  backdrop-filter: blur(20px);
+  border-top: 1px solid var(--border);
+  z-index: 100;
+}
+
+.bottom-nav button {
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  font-size: 19px;
+  padding: 7px 10px;
+}
+
+.bottom-nav button span {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.bottom-nav button:hover {
+  background: transparent;
+  color: var(--green-light);
+}
+
+@media (max-width: 600px) {
+  .header {
+    padding: 23px 20px;
+  }
+
+  main {
+    padding: 20px 14px;
+  }
+
+  .welcome-card {
+    padding: 27px 20px;
+  }
+
+  .bottom-nav button {
+    padding: 7px 5px;
+  }
+
+  .audio-controls button {
+    flex: 1 1 40%;
+  }
+}
